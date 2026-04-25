@@ -1,0 +1,145 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Microviax — Clean biotech design system. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Surfaces */
+    --background: 210 40% 99%;
+    --foreground: 215 28% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 28% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 28% 12%;
+
+    /* Brand: deep teal + cyan accent */
+    --primary: 188 95% 22%;
+    --primary-foreground: 180 30% 98%;
+    --primary-glow: 186 90% 42%;
+
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 215 28% 18%;
+
+    --muted: 210 25% 95%;
+    --muted-foreground: 215 14% 42%;
+
+    --accent: 186 90% 42%;
+    --accent-foreground: 210 40% 99%;
+
+    --success: 152 65% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 35 92% 50%;
+    --warning-foreground: 25 50% 12%;
+
+    --destructive: 358 75% 52%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 20% 90%;
+    --input: 215 20% 88%;
+    --ring: 186 90% 42%;
+
+    --radius: 0.75rem;
+
+    /* Gradients */
+    --gradient-hero: radial-gradient(ellipse at top, hsl(186 90% 42% / 0.08), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(188 95% 22% / 0.06), transparent 50%);
+    --gradient-primary: linear-gradient(135deg, hsl(188 95% 22%), hsl(186 90% 42%));
+    --gradient-cell: radial-gradient(circle at 30% 30%, hsl(186 90% 60%), hsl(188 95% 22%));
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(210 30% 98%));
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px hsl(215 28% 12% / 0.04);
+    --shadow-md: 0 4px 16px -4px hsl(215 28% 12% / 0.08);
+    --shadow-lg: 0 24px 48px -12px hsl(188 95% 22% / 0.18);
+    --shadow-glow: 0 0 40px hsl(186 90% 42% / 0.35);
+
+    /* Type */
+    --font-display: 'Instrument Serif', 'Times New Roman', serif;
+    --font-sans: 'Inter', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 215 35% 7%;
+    --foreground: 210 40% 98%;
+    --card: 215 30% 10%;
+    --card-foreground: 210 40% 98%;
+    --popover: 215 30% 10%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 186 90% 50%;
+    --primary-foreground: 215 35% 7%;
+    --primary-glow: 186 90% 60%;
+    --secondary: 215 25% 15%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 25% 14%;
+    --muted-foreground: 215 14% 65%;
+    --accent: 186 90% 50%;
+    --accent-foreground: 215 35% 7%;
+    --destructive: 358 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 25% 18%;
+    --input: 215 25% 18%;
+    --ring: 186 90% 50%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+  .font-mono { font-family: var(--font-mono); }
+}
+
+@layer utilities {
+  .bg-hero { background-image: var(--gradient-hero); }
+  .bg-gradient-primary { background-image: var(--gradient-primary); }
+  .bg-gradient-card { background-image: var(--gradient-card); }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-elegant { box-shadow: var(--shadow-lg); }
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--border) / 0.5) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--border) / 0.5) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .glass {
+    background: hsl(0 0% 100% / 0.7);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .text-authority {
+    @apply uppercase tracking-[0.25em] font-mono text-[10px] font-bold;
+  }
+}
